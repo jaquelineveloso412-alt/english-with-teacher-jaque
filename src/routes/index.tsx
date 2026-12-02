@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, Check, X, ShieldCheck, Sparkles, Video, PlayCircle, LayoutGrid, BookOpen, Plane, Briefcase, MessageCircle, Ear, Mic, Heart, Star, Flame } from "lucide-react";
+import { ArrowRight, Check, X, Sparkles, Video, PlayCircle, LayoutGrid, BookOpen, Plane, Briefcase, MessageCircle, Ear, Mic, Heart, Star, Flame } from "lucide-react";
 import { DepoimentoCarousel } from "@/components/carousel-fotos";
 import { EbookCard } from "@/components/products";
 import { contentQueryOptions } from "@/lib/content";
@@ -73,7 +73,8 @@ const imagine = [
 const featureIcons = [Video, PlayCircle, LayoutGrid, BookOpen, Plane];
 
 const forWho = [
-  "Quem realmente necessita do inglês.",
+  "Quem sabe inglês, mas trava na hora de falar.",
+  "Quem precisa do inglês no dia a dia.",
   "Quem vai viajar e quer se virar sozinho(a) com tranquilidade.",
   "Quem precisa do inglês no trabalho ou para crescer na carreira.",
   "Quem quer aulas práticas, com situações reais do dia a dia.",
@@ -120,7 +121,6 @@ function Index() {
             </div>
 
             <div className="mt-8"><Cta href={wa}>Quero começar agora</Cta></div>
-            <p className="mt-4 flex items-center gap-2 text-sm opacity-75"><ShieldCheck className="h-4 w-4" /> Tire todas as dúvidas antes pelo WhatsApp</p>
 
             <div className="mt-8 flex flex-wrap gap-3">
               {settings.plan_features.slice(0, 4).map((f) => (
@@ -147,11 +147,10 @@ function Index() {
         <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center">
           <div>
             <Eyebrow>Você não está sozinho(a)</Eyebrow>
-            <h2 className="mt-4 text-4xl font-extrabold leading-tight text-primary md:text-5xl">Te contaram uma mentira sobre inglês</h2>
-            <p className="mt-5 text-lg text-muted-foreground">Durante muito tempo, você provavelmente ouviu uma dessas frases:</p>
+            <h2 className="mt-4 text-4xl font-extrabold leading-tight text-primary md:text-5xl">Você provavelmente já pensou:</h2>
             <div className="mt-5 space-y-3">
               {myths.map((m) => (
-                <p key={m} className="rounded-2xl bg-lilac-soft px-5 py-3 font-serif text-lg italic text-primary line-through decoration-accent">{m}</p>
+                <p key={m} className="rounded-2xl bg-lilac-soft px-5 py-3 font-serif text-lg italic text-primary ">{m}</p>
               ))}
             </div>
             <p className="mt-6 text-lg"><strong>O problema nunca foi você — foi a falta de prática.</strong></p>
