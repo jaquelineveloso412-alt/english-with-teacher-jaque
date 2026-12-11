@@ -9,7 +9,7 @@ export const Route = createFileRoute("/planos")({
   head: ({ loaderData }) => ({
     meta: [
       { title: "Aulas de inglês online — Teacher Jaque Veloso" },
-      { name: "description", content: `Aulas por ${loaderData?.settings.plan_price ?? "R$ 197,00"} no mês: ao vivo toda semana, gravadas, plataforma de apoio e material incluso.` },
+      { name: "description", content: `Aulas por ${loaderData?.settings.plan_price ?? "R$ 287,00"} no mês: ao vivo toda semana, gravadas, plataforma de apoio e material incluso.` },
       { property: "og:title", content: "Oferta de aulas de inglês — Teacher Jaque Veloso" },
       { property: "og:description", content: "Pratique toda semana e tenha suporte para destravar seu inglês." },
       { property: "og:type", content: "website" },

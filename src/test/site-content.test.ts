@@ -9,25 +9,15 @@ describe("Oferta atual da Teacher", () => {
     expect(plans).toHaveLength(1);
   });
 
-  it("mantém a mensalidade promocional em R$ 197,00", () => {
-    expect(plans[0]?.price).toBe("R$ 197,00");
+  it("cobra o valor normal de R$ 287,00 por mês", () => {
+    expect(plans[0]?.price).toBe("R$ 287,00");
   });
 
-  it("mantém o preço original em R$ 337,00", () => {
-    expect(plans[0]?.originalPrice).toBe("R$ 337,00");
-  });
-
-  it("não apresenta a oferta como aula em grupo", () => {
-    const text = JSON.stringify(plans).toLowerCase();
-    expect(text).not.toContain("grupo");
-    expect(text).not.toContain("turma");
-  });
-
-  it("inclui uma aula ao vivo semanal e os suportes das aulas", () => {
+  it("inclui 1 aula ao vivo, 1 gravada, conversação após o 3º mês e mínimo de 4 alunos", () => {
     expect(plans[0]?.weeklyLiveClasses).toBe(1);
-    expect(plans[0]?.hasRecordedClasses).toBe(true);
-    expect(plans[0]?.hasSupportPlatform).toBe(true);
-    expect(plans[0]?.materialIncluded).toBe(true);
+    expect(plans[0]?.weeklyRecordedClasses).toBe(1);
+    expect(plans[0]?.conversationClassesFromMonth).toBe(3);
+    expect(plans[0]?.minStudents).toBe(4);
   });
 });
 

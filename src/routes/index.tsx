@@ -20,8 +20,8 @@ export const Route = createFileRoute("/")({
     return {
       meta: [
         { title: "Teacher Jaque Veloso — Aulas de inglês para a vida real" },
-        { name: "description", content: `Aulas ao vivo toda semana, aulas gravadas, plataforma de apoio e material incluso por ${loaderData?.settings.plan_price ?? "R$ 197,00"} no mês.` },
-        { property: "og:title", content: "Destrave seu inglês com a Teacher Jaque" },
+        { name: "description", content: `Aula ao vivo toda semana, aula gravada e conversação por ${loaderData?.settings.plan_price ?? "R$ 287,00"} no mês.` },
+        { property: "og:title", content: "Fale inglês com confiança com a Teacher Jaque" },
         { property: "og:description", content: "Prática toda semana e suporte para você falar com confiança." },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
@@ -117,7 +117,7 @@ function Index() {
             <div className="mt-8 inline-block rounded-3xl bg-card p-6 text-card-foreground shadow-2xl">
               <div className="text-sm font-semibold text-accent"><TodayPromotion /></div>
               <p className="mt-2 text-2xl text-primary"><PromotionPrice price={settings.plan_price} /></p>
-              <p className="mt-3 inline-flex rounded-full bg-lilac-soft px-3 py-1 text-xs font-semibold text-primary">Material incluso</p>
+              <p className="mt-3 inline-flex rounded-full bg-lilac-soft px-3 py-1 text-xs font-semibold text-primary">{settings.plan_tag}</p>
             </div>
 
             <div className="mt-8"><Cta href={wa}>Quero começar agora</Cta></div>
@@ -329,7 +329,7 @@ function Index() {
             <h2 className="mt-4 text-4xl font-extrabold text-primary">Perguntas frequentes</h2>
           </div>
           <div className="mt-10 space-y-3">
-            {[...faq, { q: "Quanto custa?", a: `De R$ 337,00 por ${settings.plan_price} no mês. Chame no WhatsApp para saber mais.` }].map(({ q, a }) => (
+            {[...faq, { q: "Quanto custa?", a: `${settings.plan_price} no mês. Chame no WhatsApp para saber mais.` }].map(({ q, a }) => (
               <details key={q} className="rounded-2xl border border-border bg-card p-5">
                 <summary className="cursor-pointer list-none text-lg font-semibold text-primary marker:hidden">{q}</summary>
                 <p className="mt-3 text-muted-foreground">{a}</p>
