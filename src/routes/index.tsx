@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, Check, X, Sparkles, Video, PlayCircle, LayoutGrid, BookOpen, Plane, Briefcase, MessageCircle, Ear, Mic, Heart, Star, Flame } from "lucide-react";
+import { ArrowRight, Check, X, Sparkles, Video, PlayCircle, LayoutGrid, BookOpen, Plane, Briefcase, MessageCircle, Ear, Mic, Heart, Star } from "lucide-react";
 import { DepoimentoCarousel } from "@/components/carousel-fotos";
 import { EbookCard } from "@/components/products";
 import { contentQueryOptions } from "@/lib/content";
-import { PromoTimer } from "@/components/promo-timer";
-import { PromotionPrice, TodayPromotion } from "@/components/promotion";
+import { PromotionPrice } from "@/components/promotion";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(contentQueryOptions),
@@ -20,7 +19,7 @@ export const Route = createFileRoute("/")({
     return {
       meta: [
         { title: "Teacher Jaque Veloso — Aulas de inglês para a vida real" },
-        { name: "description", content: `Aula ao vivo toda semana, aula gravada e conversação por ${loaderData?.settings.plan_price ?? "R$ 287,00"} no mês.` },
+        { name: "description", content: "Conheça a Teacher Jaque, veja os depoimentos dos alunos e descubra como as aulas de inglês ajudam você a falar com confiança." },
         { property: "og:title", content: "Fale inglês com confiança com a Teacher Jaque" },
         { property: "og:description", content: "Prática toda semana e suporte para você falar com confiança." },
         { property: "og:type", content: "website" },
@@ -107,20 +106,14 @@ function Index() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <div className="inline-flex flex-wrap items-center gap-3 rounded-full bg-accent px-4 py-1.5 text-sm font-bold">
-              <Flame className="h-4 w-4" /> Oferta por tempo limitado · <PromoTimer />
+              {settings.plan_tag}
             </div>
             <h1 className="mt-6 text-5xl font-extrabold leading-[1.02] md:text-6xl">
               {settings.hero_title} <span className="text-lilac">{settings.hero_highlight}</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed opacity-85">{settings.hero_description}</p>
 
-            <div className="mt-8 inline-block rounded-3xl bg-card p-6 text-card-foreground shadow-2xl">
-              <div className="text-sm font-semibold text-accent"><TodayPromotion /></div>
-              <p className="mt-2 text-2xl text-primary"><PromotionPrice price={settings.plan_price} /></p>
-              <p className="mt-3 inline-flex rounded-full bg-lilac-soft px-3 py-1 text-xs font-semibold text-primary">{settings.plan_tag}</p>
-            </div>
-
-            <div className="mt-8"><Cta href={wa}>Quero começar agora</Cta></div>
+            <div className="mt-8"><a href="#depoimentos" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-lg font-bold shadow-lg sm:w-auto">Quero conhecer as aulas <ArrowRight className="h-5 w-5" /></a></div>
 
             <div className="mt-8 flex flex-wrap gap-3">
               {settings.plan_features.slice(0, 4).map((f) => (
@@ -142,44 +135,14 @@ function Index() {
         </div>
       </section>
 
-      {/* MENTIRA */}
-      <section className="px-5 py-20">
-        <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center">
-          <div>
-            <Eyebrow>Você não está sozinho(a)</Eyebrow>
-            <h2 className="mt-4 text-4xl font-extrabold leading-tight text-primary md:text-5xl">Você provavelmente já pensou:</h2>
-            <div className="mt-5 space-y-3">
-              {myths.map((m) => (
-                <p key={m} className="rounded-2xl bg-lilac-soft px-5 py-3 font-serif text-lg italic text-primary ">{m}</p>
-              ))}
-            </div>
-            <p className="mt-6 text-lg"><strong>O problema nunca foi você — foi a falta de prática.</strong></p>
+      {/* DEPOIMENTOS */}
+      <section id="depoimentos" className="px-5 py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center">
+            <Eyebrow>Prova social</Eyebrow>
+            <h2 className="mt-4 text-4xl font-extrabold text-primary md:text-5xl">Quem estuda com a Teacher Jaque sente a diferença</h2>
           </div>
-          <div className="rounded-3xl bg-primary p-8 text-primary-foreground shadow-2xl">
-            <p className="text-2xl font-bold">A verdade é:</p>
-            <ul className="mt-6 space-y-4">
-              {truths.map((t) => (
-                <li key={t} className="flex gap-3 text-lg"><Check className="mt-1 h-5 w-5 shrink-0 text-lilac" />{t}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* IMAGINE */}
-      <section className="bg-lilac-soft px-5 py-20">
-        <div className="mx-auto max-w-6xl text-center">
-          <Eyebrow>Sua vida com inglês</Eyebrow>
-          <h2 className="mt-4 text-4xl font-extrabold text-primary md:text-5xl">Imagine viver isso com o inglês…</h2>
-          <div className="mt-12 grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-3">
-            {imagine.map(({ icon: Icon, t, d }) => (
-              <div key={t} className="rounded-3xl bg-card p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-                <span className="inline-flex rounded-2xl bg-primary p-3 text-primary-foreground"><Icon className="h-6 w-6" /></span>
-                <p className="mt-5 text-xl font-bold text-primary">{t}</p>
-                <p className="mt-2 text-muted-foreground">{d}</p>
-              </div>
-            ))}
-          </div>
+          <div className="mt-10"><DepoimentoCarousel testimonials={testimonials} /></div>
         </div>
       </section>
 
@@ -227,14 +190,44 @@ function Index() {
         </div>
       </section>
 
-      {/* DEPOIMENTOS */}
+      {/* MENTIRA */}
       <section className="px-5 py-20">
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center">
-            <Eyebrow>Prova social</Eyebrow>
-            <h2 className="mt-4 text-4xl font-extrabold text-primary md:text-5xl">Quem estuda com a Teacher Jaque sente a diferença</h2>
+        <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center">
+          <div>
+            <Eyebrow>Você não está sozinho(a)</Eyebrow>
+            <h2 className="mt-4 text-4xl font-extrabold leading-tight text-primary md:text-5xl">Você provavelmente já pensou:</h2>
+            <div className="mt-5 space-y-3">
+              {myths.map((m) => (
+                <p key={m} className="rounded-2xl bg-lilac-soft px-5 py-3 font-serif text-lg italic text-primary ">{m}</p>
+              ))}
+            </div>
+            <p className="mt-6 text-lg"><strong>O problema nunca foi você — foi a falta de prática.</strong></p>
           </div>
-          <div className="mt-10"><DepoimentoCarousel testimonials={testimonials} /></div>
+          <div className="rounded-3xl bg-primary p-8 text-primary-foreground shadow-2xl">
+            <p className="text-2xl font-bold">A verdade é:</p>
+            <ul className="mt-6 space-y-4">
+              {truths.map((t) => (
+                <li key={t} className="flex gap-3 text-lg"><Check className="mt-1 h-5 w-5 shrink-0 text-lilac" />{t}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* IMAGINE */}
+      <section className="bg-lilac-soft px-5 py-20">
+        <div className="mx-auto max-w-6xl text-center">
+          <Eyebrow>Sua vida com inglês</Eyebrow>
+          <h2 className="mt-4 text-4xl font-extrabold text-primary md:text-5xl">Imagine viver isso com o inglês…</h2>
+          <div className="mt-12 grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-3">
+            {imagine.map(({ icon: Icon, t, d }) => (
+              <div key={t} className="rounded-3xl bg-card p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                <span className="inline-flex rounded-2xl bg-primary p-3 text-primary-foreground"><Icon className="h-6 w-6" /></span>
+                <p className="mt-5 text-xl font-bold text-primary">{t}</p>
+                <p className="mt-2 text-muted-foreground">{d}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -281,32 +274,6 @@ function Index() {
         </div>
       </section>
 
-      {/* OFERTA */}
-      <section id="plano" className="bg-hero px-5 py-20 text-primary-foreground">
-        <div className="mx-auto max-w-xl text-center">
-          <Eyebrow dark>Condição especial</Eyebrow>
-          <h2 className="mt-4 text-4xl font-extrabold md:text-5xl">Comece hoje as suas aulas</h2>
-          <div className="mt-10 rounded-[2rem] bg-card p-8 text-left text-card-foreground shadow-2xl md:p-10">
-            <p className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase text-primary-foreground"><Sparkles className="h-4 w-4" /> Oferta especial</p>
-            <p className="mt-4 text-2xl font-bold text-primary">{settings.plan_name}</p>
-            <p className="text-sm uppercase tracking-[0.18em] text-muted-foreground">{settings.plan_tag}</p>
-            <ul className="mt-6 space-y-3">
-              {settings.plan_features.map((f) => (
-                <li key={f} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-accent" />{f}</li>
-              ))}
-            </ul>
-            <div className="mt-8 border-t border-border pt-6 text-center">
-              <div className="flex justify-center text-sm font-semibold text-accent"><TodayPromotion /></div>
-              <p className="mt-2 text-3xl text-primary"><PromotionPrice price={settings.plan_price} /></p>
-              <div className="mt-4 flex items-center justify-center gap-2 text-sm">
-                <span className="text-muted-foreground">Oferta encerra em</span> <PromoTimer />
-              </div>
-              <div className="mt-6"><Cta href={wa}>Garantir minha vaga</Cta></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* EBOOKS */}
       {ebooks.length > 0 && (
         <section id="ebooks" className="bg-lilac-soft px-5 py-20">
@@ -329,12 +296,35 @@ function Index() {
             <h2 className="mt-4 text-4xl font-extrabold text-primary">Perguntas frequentes</h2>
           </div>
           <div className="mt-10 space-y-3">
-            {[...faq, { q: "Quanto custa?", a: `${settings.plan_price} no mês. Chame no WhatsApp para saber mais.` }].map(({ q, a }) => (
+            {faq.map(({ q, a }) => (
               <details key={q} className="rounded-2xl border border-border bg-card p-5">
                 <summary className="cursor-pointer list-none text-lg font-semibold text-primary marker:hidden">{q}</summary>
                 <p className="mt-3 text-muted-foreground">{a}</p>
               </details>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* OFERTA */}
+      <section id="plano" className="bg-hero px-5 py-20 text-primary-foreground">
+        <div className="mx-auto max-w-xl text-center">
+          <Eyebrow dark>Condição especial</Eyebrow>
+          <h2 className="mt-4 text-4xl font-extrabold md:text-5xl">Seu próximo passo: falar inglês com confiança</h2>
+          <div className="mt-10 rounded-[2rem] bg-card p-8 text-left text-card-foreground shadow-2xl md:p-10">
+            <p className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-xs font-bold uppercase text-primary-foreground"><Sparkles className="h-4 w-4" /> Oferta especial</p>
+            <p className="mt-4 text-2xl font-bold text-primary">{settings.plan_name}</p>
+            <p className="text-sm uppercase tracking-[0.18em] text-muted-foreground">{settings.plan_tag}</p>
+            <ul className="mt-6 space-y-3">
+              {settings.plan_features.map((f) => (
+                <li key={f} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-accent" />{f}</li>
+              ))}
+            </ul>
+            <div className="mt-8 border-t border-border pt-6 text-center">
+              <p className="text-sm font-semibold text-accent">Condição válida para as turmas de janeiro</p>
+              <p className="mt-2 text-3xl text-primary"><PromotionPrice price={settings.plan_price} /></p>
+              <div className="mt-6"><Cta href={wa}>Garantir minha vaga</Cta></div>
+            </div>
           </div>
         </div>
       </section>

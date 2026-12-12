@@ -4,7 +4,6 @@ import { Instagram, MessageCircle, Settings } from "lucide-react";
 import type { ReactNode } from "react";
 import qr from "@/assets/whatsapp_qrcode.jpg.asset.json";
 import { contentQueryOptions, fallbackContent } from "@/lib/content";
-import { PromotionPrice } from "@/components/promotion";
 
 function useLinks() {
   const { data = fallbackContent } = useQuery(contentQueryOptions);
@@ -54,7 +53,7 @@ export function Header() {
         rel="noopener noreferrer"
         className="flex flex-wrap items-center justify-center gap-2 bg-primary px-4 py-2 text-center text-xs font-normal text-primary-foreground sm:text-sm"
       >
-        <PromotionPrice price={settings.plan_price} /> · material incluso <span className="underline">Quero minha vaga</span>
+        Condição válida para as turmas de janeiro <span className="underline">Saiba mais</span>
       </a>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <Link to="/" className="font-display text-xl font-extrabold text-primary">

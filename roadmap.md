@@ -1,2 +1,4 @@
-- [x] Home no estilo Teacher Julia
-- [x] Ajustes 'É para quem', remover 'Tire todas as dúvidas', título 'Você provavelmente já pensou'
+- [x] Retirar preço do topo e priorizar depoimentos, curso, benefícios e professora antes da oferta final.
+- [x] Informar que a condição é válida para as turmas de janeiro, mantendo as cores.
+- [x] Conferir a página em computador e celular.
+- [ ] Observar a referência de vendas quando a criadora enviar o link (aguardando link).
