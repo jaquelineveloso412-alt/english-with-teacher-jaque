@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, Check, X, Sparkles, Video, PlayCircle, LayoutGrid, BookOpen, Plane, Briefcase, MessageCircle, Ear, Mic, Heart, Star } from "lucide-react";
+import { ArrowRight, Check, X, Sparkles, Video, PlayCircle, LayoutGrid, BookOpen, Plane, Briefcase, MessageCircle, Ear, Mic, Heart, Star, ClipboardCheck } from "lucide-react";
 import { DepoimentoCarousel } from "@/components/carousel-fotos";
 import { EbookCard } from "@/components/products";
 import { contentQueryOptions } from "@/lib/content";
@@ -113,7 +113,17 @@ function Index() {
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed opacity-85">{settings.hero_description}</p>
 
-            <div className="mt-8"><a href="#depoimentos" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-lg font-bold shadow-lg sm:w-auto">Quero conhecer as aulas <ArrowRight className="h-5 w-5" /></a></div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a
+                href="https://teacherjaqueveloso.lovable.app/teste-nivelamento"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-lilac/60 bg-primary-foreground/10 px-8 py-4 text-lg font-bold text-primary-foreground shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-foreground/20 sm:w-auto"
+              >
+                Faça seu teste de nivelamento agora <ClipboardCheck className="h-5 w-5" />
+              </a>
+              <a href="#depoimentos" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-lg font-bold shadow-lg sm:w-auto">Quero conhecer as aulas <ArrowRight className="h-5 w-5" /></a>
+            </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
               {settings.plan_features.slice(0, 4).map((f) => (
